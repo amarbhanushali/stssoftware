@@ -2149,14 +2149,43 @@ footer {
   .header-actions .button {
     font-size: 12px;
     padding: 9px 10px;
-    min-height: 39px;
+    min-height: 48px;
   }
   .header-actions .button svg {
     display: none;
   }
   .menu-toggle {
-    width: 39px;
-    height: 39px;
+    width: 48px;
+    height: 48px;
+  }
+  /* Tap targets: Lighthouse wants every link/button at least 48px tall on phones */
+  .footer-grid > div > a:not(.footer-brand):not(.button):not(.footer-contact),
+  .footer-email,
+  .footer-phone,
+  .footer-contact,
+  .footer-bottom a,
+  .text-link,
+  .skip-link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding-block: 0;
+  }
+  .footer-bottom a {
+    display: inline-flex;
+  }
+  .card h3 a {
+    display: block;
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+  .cta .cta-call a {
+    display: inline-block;
+    padding-block: 14px;
+  }
+  .footer-social a {
+    width: 48px;
+    height: 48px;
   }
   .badge {
     font-size: 12px;
