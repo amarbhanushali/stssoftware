@@ -354,6 +354,47 @@ export const projects = [
 ];
 export const articles = [
   {
+    slug: "php-8-6-laravel-november-2026",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    category: "Web Development",
+    services: ["php-security", "web-applications"],
+    title: "PHP 8.6 is out: what it means for your Laravel app",
+    intro:
+      "Install the 19 November PHP security update now. Move to PHP 8.6 later, once your Laravel app is on 13.44 or newer and has been tested on it.",
+    minutes: 5,
+    sections: [
+      [
+        "What changed for PHP and Laravel in November 2026",
+        "Three things happened in one week. On 19 November 2026 the PHP project released PHP 8.6.0. The same day it shipped security updates for every older supported version: 8.5.13, 8.4.28, 8.3.37 and 8.2.36. The project rated the most serious of those fixes critical, while noting that they mostly affect non-default or uncommon setups. On 25 November Laravel 13.44 added official support for PHP 8.6. If your website, billing portal or customer dashboard is built on PHP or Laravel, two of those three need a decision from you.",
+      ],
+      [
+        "The security update is urgent; PHP 8.6 is not",
+        "Do not mix the two up. The security update keeps your current version, so 8.3 stays 8.3, and closes the holes. It is a small change that your developer or host should apply now, after a backup and a quick test of checkout, enquiry forms and login. PHP 8.6 is a new version with new features and some changed behaviour, so it is a planned upgrade, not an emergency. Remember that Ubuntu, Debian, cPanel and CloudLinux often patch PHP without changing the version number. Ask your host to confirm in writing that the 19 November fixes are installed.",
+      ],
+      [
+        "What PHP 8.6 changes that you might actually notice",
+        "Most of PHP 8.6 is for developers: tidier ways to write functions, a built-in way to measure how long a task takes, and better handling of many network connections at once. The change a business owner might notice is login sessions. PHP’s own session system now uses safer cookie settings by default, which can stop a login from carrying over when a customer comes back from a payment gateway or another site. Laravel apps mostly avoid this, because Laravel sets these options in its own session settings. Older hand-written PHP sites that rely on PHP’s built-in sessions should test login and payment return pages carefully.",
+      ],
+      [
+        "Which Laravel versions can run on PHP 8.6?",
+        "At the time of writing, PHP 8.6 support has been announced only for Laravel 13.44 and newer. That release fixed the warnings Laravel itself raised on PHP 8.6, including one in form validation. Laravel 12 receives security fixes only until 24 February 2027. Laravel 11 stopped getting them on 12 March 2026. If your app is on 12 or older, update Laravel before you think about PHP 8.6, because putting a new PHP under an old framework is the riskier way round. Your own code and the packages it uses must be checked too: one outdated package can hold up the whole move.",
+      ],
+      [
+        "Warnings are not breakages, but do not ignore them",
+        "PHP 8.6 marks several old features as deprecated, meaning they still work but will be removed later. Examples include some older text-matching functions, a few duplicate function names, and a coding pattern that hides errors inside clean-up code. On a well-set-up server, these warnings go to a log file and visitors never see them. On a badly set-up server, they can appear on the page or fill the disk. Ask your developer to run the app on PHP 8.6 in a test copy, read the log and fix the warnings before the live switch.",
+      ],
+      [
+        "Upgrade to PHP 8.6 now, or wait?",
+        "For a new project starting this month, building on PHP 8.6 and Laravel 13 makes sense: it gets security fixes until 31 December 2030. For a live business app, waiting a month or two for the first follow-up releases, and for your packages to catch up, is a reasonable choice. You are not falling behind, because PHP 8.4 is supported until 31 December 2028 and 8.5 until 31 December 2029. The real deadline is PHP 8.2, which loses security fixes on 31 December 2026. If you are on 8.2, moving to 8.4 or 8.5 now is often safer than jumping straight to 8.6.",
+      ],
+      [
+        "What to do this week",
+        "Get three answers from whoever maintains your PHP or Laravel app, in writing. Has the 19 November security update been installed on every server? Which PHP and Laravel versions are live, and when do their security fixes end? Is there a test copy where PHP 8.6 can be tried before it goes live? If the answer to the first question is unclear, deal with it today. The other two can go into next month’s plan.",
+      ],
+    ],
+  },
+  {
     slug: "online-store-shopify-woocommerce-or-custom",
     published: "2026-11-17",
     updated: "2026-11-17",

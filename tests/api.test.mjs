@@ -1056,10 +1056,13 @@ test("related guides never include the article itself and prefer shared services
     assert.equal(new Set(related.map((r) => r.slug)).size, 3, `${a.slug} has duplicates`);
   }
   // The security guides share a service and a category, so they rank near the top for each other.
-  const laravel = articles.find((a) => a.slug === "laravel-security-2026");
-  const php = articles.find((a) => a.slug === "php-security-update-october-2026");
-  assert.ok(relatedArticles(laravel, 2).some((r) => r.slug === php.slug));
-  assert.ok(relatedArticles(php, 2).some((r) => r.slug === laravel.slug));
+  const security = ["laravel-security-2026", "php-security-update-october-2026", "php-8-6-laravel-november-2026"];
+  for (const slug of security) {
+    const top = relatedArticles(articles.find((a) => a.slug === slug)).map((r) => r.slug);
+    for (const other of security.filter((s) => s !== slug)) {
+      assert.ok(top.includes(other), `${slug} should list ${other}`);
+    }
+  }
   // Every project belongs to at least one real service.
   const slugs = new Set(services.map((s) => s.slug));
   for (const p of projects) {

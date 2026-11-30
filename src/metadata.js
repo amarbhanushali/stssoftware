@@ -24,7 +24,7 @@ export const hubspotTracking = {
 // Sitemap <lastmod>. Articles carry their own real dates in data.js. Every other
 // page uses this date: set it to the day the site content or layout last
 // changed (a test fails if it is older than the newest article).
-export const siteUpdated = "2026-11-17";
+export const siteUpdated = "2026-11-30";
 export function getLastModified(pathname) {
   const dates = articles.map((a) => a.updated);
   const article = articles.find((a) => `/insights/${a.slug}` === pathname);
